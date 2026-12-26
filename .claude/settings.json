@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(docker compose exec app php artisan test *)"
+    ],
+    "deny": [
+      "Bash(git push *)",
+      "Bash(gh pr merge *)",
+      "Bash(ssh *)",
+      "Read(.env)",
+      "Read(.env.local)"
+    ]
+  }
+}

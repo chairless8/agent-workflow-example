@@ -1,0 +1,19 @@
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "forbidden",
+    justification = "Stop at the commit. The developer reviews and pushes.",
+    match = ["git push", "git push origin main"],
+    not_match = ["git commit -m 'Add test'"],
+)
+
+prefix_rule(
+    pattern = ["gh", "pr", "merge"],
+    decision = "forbidden",
+    justification = "The developer approves and merges pull requests.",
+)
+
+prefix_rule(
+    pattern = ["ssh"],
+    decision = "forbidden",
+    justification = "Work locally. Do not connect to a server.",
+)
